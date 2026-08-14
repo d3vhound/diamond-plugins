@@ -1,0 +1,15 @@
+{
+  "name": "diamond",
+  "owner": { "name": "Diamond" },
+  "metadata": {
+    "description": "Official test plugins for Diamond's live design canvas.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "diamond",
+      "source": "./plugins/diamond",
+      "description": "Connect Cursor to Diamond's hosted MCP and live design workflows."
+    }
+  ]
+}

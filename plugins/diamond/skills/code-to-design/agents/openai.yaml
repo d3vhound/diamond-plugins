@@ -1,0 +1,13 @@
+interface:
+  display_name: "Diamond Code to Design"
+  short_description: "Build live Diamond canvas designs from code"
+  default_prompt: "Use $code-to-design to turn this code into a Diamond design."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "diamond"
+      description: "Diamond live design context and canvas tools"
+      transport: "streamable_http"
+      url: "https://diamond-api.devion-villegas.workers.dev/mcp"
+policy:
+  allow_implicit_invocation: true

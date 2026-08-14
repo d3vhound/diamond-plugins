@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
+import { extname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const rootURL = new URL('../', import.meta.url);
+const root = fileURLToPath(rootURL);
+const endpoint = 'https://diamond-api.devion-villegas.workers.dev/mcp';
+const forbidden = ['won' + 'der', 'pa' + 'per'];
+const placeholderPattern = new RegExp('\\[' + 'TO' + 'DO:', 'i');
+
+async function files(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  return (await Promise.all(entries.flatMap(async (entry) => {
+    if (entry.name === '.git' || entry.name === 'node_modules') return [];
+    const path = join(directory, entry.name);
+    return entry.isDirectory() ? files(path) : [path];
+  }))).flat();
+}
+
+const paths = await files(root);
+const textExtensions = new Set(['', '.json', '.md', '.mjs', '.svg', '.yaml', '.yml']);
+for (const path of paths) {
+  if (!textExtensions.has(extname(path))) continue;
+  const text = await readFile(path, 'utf8');
+  assert.doesNotMatch(text, placeholderPattern, `${relative(root, path)} contains a placeholder.`);
+  for (const word of forbidden) {
+    assert.equal(text.toLowerCase().includes(word), false, `${relative(root, path)} contains forbidden branding.`);
+  }
+  if (extname(path) === '.json') JSON.parse(text);
+}
+
+for (const configPath of ['plugins/diamond/.mcp.json', 'plugins/diamond/mcp.json']) {
+  const config = JSON.parse(await readFile(new URL(configPath, rootURL), 'utf8'));
+  assert.deepEqual(config, {
+    mcpServers: {
+      diamond: { type: 'http', url: endpoint },
+    },
+  });
+}
+
+for (const skill of ['design-to-code', 'code-to-design']) {
+  const source = await readFile(new URL(`plugins/diamond/skills/${skill}/SKILL.md`, rootURL), 'utf8');
+  assert.match(source, new RegExp(`^---\\nname: ${skill}\\ndescription: .+\\n---`, 's'));
+  assert.match(source, /get_screenshot/);
+}
+
+process.stdout.write('Validated Diamond plugin repository.\n');

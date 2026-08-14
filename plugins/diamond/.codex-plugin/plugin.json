@@ -1,0 +1,32 @@
+{
+  "name": "diamond",
+  "version": "0.1.0",
+  "description": "Connect Codex to Diamond's live cloud canvas for exact design-to-code and code-to-design workflows.",
+  "author": {
+    "name": "Diamond",
+    "url": "https://diamond-api.devion-villegas.workers.dev"
+  },
+  "homepage": "https://diamond-api.devion-villegas.workers.dev",
+  "repository": "https://github.com/d3vhound/diamond-plugins",
+  "license": "MIT",
+  "keywords": ["diamond", "design", "canvas", "design-to-code", "code-to-design", "mcp"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Diamond",
+    "shortDescription": "Build with a live Diamond canvas.",
+    "longDescription": "Read exact Diamond files, pages, frames, layers, computed styles, fonts, original assets, and verification renders. Create or update authorized designs without changing the human's selection or camera.",
+    "developerName": "Diamond",
+    "category": "Design",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://diamond-api.devion-villegas.workers.dev",
+    "brandColor": "#81ADEC",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
+    "defaultPrompt": [
+      "Implement this Diamond Share Link in my codebase.",
+      "Turn this component into an editable Diamond design.",
+      "Compare my implementation with the Diamond render."
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}
