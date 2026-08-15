@@ -5,6 +5,7 @@ Public test plugins for connecting coding agents to Diamond's hosted MCP server 
 The repository contains one plugin, `diamond`, with:
 
 - a remote Streamable HTTP MCP connection;
+- a compact always-applied Cursor rule that keeps design reads on native MCP tools;
 - a design-to-code skill for exact Share-Link implementation;
 - a code-to-design skill for authorized editable canvas work;
 - manifests for Cursor, Codex, and Claude Code.
@@ -38,7 +39,7 @@ Install the Diamond plugin from https://github.com/d3vhound/diamond-plugins
 /reload-plugins
 ```
 
-## MCP-only fallback
+## Native MCP connection
 
 Any Streamable HTTP client can connect directly to:
 
@@ -47,6 +48,7 @@ https://diamond-api.devion-villegas.workers.dev/mcp
 ```
 
 Public Share-Link reads are anonymous. OAuth is requested only for restricted/private resources or authorized mutations.
+Register the endpoint through the client's MCP configuration. Do not invoke it with hand-written HTTP or JSON-RPC.
 
 ## Development
 

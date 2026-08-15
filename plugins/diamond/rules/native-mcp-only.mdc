@@ -1,0 +1,11 @@
+---
+description: Use Diamond through the coding agent's loaded MCP tools
+alwaysApply: true
+---
+
+When a prompt contains a Diamond Share Link:
+
+- First reuse any loaded MCP server that identifies itself as `diamond.dev/mcp` and exposes `get_guide` plus `open_file`; its local alias does not matter.
+- If those tools are unavailable, fetch the exact Share Link once for its current setup instructions, install or enable Diamond through the host's native MCP configuration, refresh or restart the host, and then continue with the same link.
+- Never call Diamond's `/mcp` endpoint or design-data endpoints with `curl`, `wget`, `fetch`, WebFetch, a script, generic HTTP tools, or hand-written JSON-RPC. Do not implement from a raw transport fallback. If native setup cannot be completed, stop and ask the developer.
+- The only direct network exception after connection is the exact immutable asset URL returned by the `get_fill_image` MCP tool.

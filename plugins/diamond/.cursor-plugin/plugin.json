@@ -9,6 +9,7 @@
   "license": "MIT",
   "keywords": ["diamond", "design", "canvas", "design-to-code", "code-to-design", "mcp"],
   "logo": "./assets/logo.svg",
+  "rules": "./rules/",
   "skills": "./skills/",
   "mcpServers": "./mcp.json"
 }

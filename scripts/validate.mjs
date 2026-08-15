@@ -19,7 +19,7 @@ async function files(directory) {
 }
 
 const paths = await files(root);
-const textExtensions = new Set(['', '.json', '.md', '.mjs', '.svg', '.yaml', '.yml']);
+const textExtensions = new Set(['', '.json', '.md', '.mdc', '.mjs', '.svg', '.yaml', '.yml']);
 for (const path of paths) {
   if (!textExtensions.has(extname(path))) continue;
   const text = await readFile(path, 'utf8');
@@ -44,5 +44,12 @@ for (const skill of ['design-to-code', 'code-to-design']) {
   assert.match(source, new RegExp(`^---\\nname: ${skill}\\ndescription: .+\\n---`, 's'));
   assert.match(source, /get_screenshot/);
 }
+
+const cursorManifest = JSON.parse(await readFile(new URL('plugins/diamond/.cursor-plugin/plugin.json', rootURL), 'utf8'));
+assert.equal(cursorManifest.rules, './rules/');
+const cursorRule = await readFile(new URL('plugins/diamond/rules/native-mcp-only.mdc', rootURL), 'utf8');
+assert.match(cursorRule, /^---\ndescription: .+\nalwaysApply: true\n---/s);
+assert.match(cursorRule, /Never call Diamond's `\/mcp` endpoint[\s\S]*hand-written JSON-RPC/i);
+assert.match(cursorRule, /exact immutable asset URL returned by the `get_fill_image` MCP tool/i);
 
 process.stdout.write('Validated Diamond plugin repository.\n');
