@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "diamond": {
-      "type": "http",
-      "url": "https://diamond-api.devion-villegas.workers.dev/mcp"
-    }
-  }
-}

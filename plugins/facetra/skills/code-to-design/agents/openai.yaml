@@ -1,0 +1,13 @@
+interface:
+  display_name: "Facetra Code to Design"
+  short_description: "Build live Facetra canvas designs from code"
+  default_prompt: "Use $code-to-design to turn this code into a Facetra design."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "facetra"
+      description: "Facetra live design context and canvas tools"
+      transport: "streamable_http"
+      url: "https://app.facetra.design/mcp"
+policy:
+  allow_implicit_invocation: true

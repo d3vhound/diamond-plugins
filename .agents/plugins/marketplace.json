@@ -1,14 +1,14 @@
 {
-  "name": "diamond",
+  "name": "facetra",
   "interface": {
-    "displayName": "Diamond"
+    "displayName": "Facetra"
   },
   "plugins": [
     {
-      "name": "diamond",
+      "name": "facetra",
       "source": {
         "source": "local",
-        "path": "./plugins/diamond"
+        "path": "./plugins/facetra"
       },
       "policy": {
         "installation": "AVAILABLE",

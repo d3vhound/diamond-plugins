@@ -1,7 +1,7 @@
 {
-  "name": "diamond-plugins",
+  "name": "facetra-plugins",
   "version": "0.1.0",
-  "description": "Diamond agent plugins for Cursor, Codex, and Claude Code.",
+  "description": "Facetra agent plugins for Cursor, Codex, and Claude Code.",
   "private": true,
   "type": "module",
   "scripts": {

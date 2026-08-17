@@ -1,0 +1,13 @@
+interface:
+  display_name: "Facetra Design to Code"
+  short_description: "Implement Facetra designs with exact context"
+  default_prompt: "Use $design-to-code to implement this Facetra Share Link."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "facetra"
+      description: "Facetra live design context and canvas tools"
+      transport: "streamable_http"
+      url: "https://app.facetra.design/mcp"
+policy:
+  allow_implicit_invocation: true
