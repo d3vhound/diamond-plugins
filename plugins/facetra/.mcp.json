@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "facetra": {
+      "type": "http",
+      "url": "https://app.facetra.design/mcp"
+    }
+  }
+}

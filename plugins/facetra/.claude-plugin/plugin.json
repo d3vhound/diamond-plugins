@@ -1,0 +1,11 @@
+{
+  "name": "facetra",
+  "version": "0.1.0",
+  "description": "Live Facetra design context and editable canvas workflows for Claude Code.",
+  "author": { "name": "Facetra" },
+  "homepage": "https://app.facetra.design",
+  "repository": "https://github.com/d3vhound/facetra-plugins",
+  "license": "MIT",
+  "keywords": ["facetra", "design", "canvas", "design-to-code", "code-to-design", "mcp"],
+  "mcpServers": "./mcp.json"
+}

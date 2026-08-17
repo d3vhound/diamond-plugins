@@ -1,0 +1,32 @@
+{
+  "name": "facetra",
+  "version": "0.1.0",
+  "description": "Connect Codex to Facetra's live cloud canvas for exact design-to-code and code-to-design workflows.",
+  "author": {
+    "name": "Facetra",
+    "url": "https://app.facetra.design"
+  },
+  "homepage": "https://app.facetra.design",
+  "repository": "https://github.com/d3vhound/facetra-plugins",
+  "license": "MIT",
+  "keywords": ["facetra", "design", "canvas", "design-to-code", "code-to-design", "mcp"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Facetra",
+    "shortDescription": "Build with a live Facetra canvas.",
+    "longDescription": "Read exact Facetra files, pages, frames, layers, computed styles, fonts, original assets, and verification renders. Create or update authorized designs without changing the human's selection or camera.",
+    "developerName": "Facetra",
+    "category": "Design",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://app.facetra.design",
+    "brandColor": "#81ADEC",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
+    "defaultPrompt": [
+      "Implement this Facetra Share Link in my codebase.",
+      "Turn this component into an editable Facetra design.",
+      "Compare my implementation with the Facetra render."
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}

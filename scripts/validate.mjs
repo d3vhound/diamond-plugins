@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const rootURL = new URL('../', import.meta.url);
 const root = fileURLToPath(rootURL);
-const endpoint = 'https://diamond-api.devion-villegas.workers.dev/mcp';
-const forbidden = ['won' + 'der', 'pa' + 'per'];
+const endpoint = 'https://app.facetra.design/mcp';
+const forbidden = ['won' + 'der', 'pa' + 'per', 'dia' + 'mond'];
 const placeholderPattern = new RegExp('\\[' + 'TO' + 'DO:', 'i');
 
 async function files(directory) {
@@ -30,26 +30,26 @@ for (const path of paths) {
   if (extname(path) === '.json') JSON.parse(text);
 }
 
-for (const configPath of ['plugins/diamond/.mcp.json', 'plugins/diamond/mcp.json']) {
+for (const configPath of ['plugins/facetra/.mcp.json', 'plugins/facetra/mcp.json']) {
   const config = JSON.parse(await readFile(new URL(configPath, rootURL), 'utf8'));
   assert.deepEqual(config, {
     mcpServers: {
-      diamond: { type: 'http', url: endpoint },
+      facetra: { type: 'http', url: endpoint },
     },
   });
 }
 
 for (const skill of ['design-to-code', 'code-to-design']) {
-  const source = await readFile(new URL(`plugins/diamond/skills/${skill}/SKILL.md`, rootURL), 'utf8');
+  const source = await readFile(new URL(`plugins/facetra/skills/${skill}/SKILL.md`, rootURL), 'utf8');
   assert.match(source, new RegExp(`^---\\nname: ${skill}\\ndescription: .+\\n---`, 's'));
   assert.match(source, /get_screenshot/);
 }
 
-const cursorManifest = JSON.parse(await readFile(new URL('plugins/diamond/.cursor-plugin/plugin.json', rootURL), 'utf8'));
+const cursorManifest = JSON.parse(await readFile(new URL('plugins/facetra/.cursor-plugin/plugin.json', rootURL), 'utf8'));
 assert.equal(cursorManifest.rules, './rules/');
-const cursorRule = await readFile(new URL('plugins/diamond/rules/native-mcp-only.mdc', rootURL), 'utf8');
+const cursorRule = await readFile(new URL('plugins/facetra/rules/native-mcp-only.mdc', rootURL), 'utf8');
 assert.match(cursorRule, /^---\ndescription: .+\nalwaysApply: true\n---/s);
-assert.match(cursorRule, /Never call Diamond's `\/mcp` endpoint[\s\S]*hand-written JSON-RPC/i);
-assert.match(cursorRule, /exact immutable asset URL returned by the `get_fill_image` MCP tool/i);
+assert.match(cursorRule, /Never call Facetra's `\/mcp` endpoint[\s\S]*hand-written JSON-RPC/i);
+assert.match(cursorRule, /exact immutable asset or font URLs returned by `get_fill_image` or `get_font_family_info`/i);
 
-process.stdout.write('Validated Diamond plugin repository.\n');
+process.stdout.write('Validated Facetra plugin repository.\n');
